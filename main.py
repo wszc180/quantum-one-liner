@@ -22,6 +22,7 @@ def main() -> None:
     # The repo dir itself is read-only in the grader, so this write must
     # be best-effort: failure here must not affect the exit code.
     here = os.path.dirname(os.path.abspath(__file__))
+    os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(line + "\n")
     try:
