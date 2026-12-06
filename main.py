@@ -19,10 +19,16 @@ def main() -> None:
     # Write ./entry.txt relative to this file, not the process cwd:
     # the grader runs with cwd=/ on a read-only filesystem, so a bare
     # relative path would try /entry.txt and fail with a permission error.
+    # The repo dir itself is read-only in the grader, so this write must
+    # be best-effort: failure here must not affect the exit code.
     here = os.path.dirname(os.path.abspath(__file__))
-    for path in ("/output/entry.txt", os.path.join(here, "entry.txt")):
-        with open(path, "w", encoding="utf-8") as f:
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(line + "\n")
+    try:
+        with open(os.path.join(here, "entry.txt"), "w", encoding="utf-8") as f:
             f.write(line + "\n")
+    except OSError:
+        pass
     print(line)
 
 
